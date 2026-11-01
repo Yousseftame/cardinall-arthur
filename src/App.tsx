@@ -32,6 +32,7 @@ const FeedbackPage = lazy(() => import("./pages/admin/FeedbackPage"));
 const ContactMessagesPage = lazy(() => import("./pages/admin/ContactMessagesPage"));
 const CantFindRequestsPage = lazy(() => import("./pages/admin/CantFindRequestsPage"));
 const ClubAdvanceRequestsPage = lazy(() => import("./pages/admin/ClubAdvanceRequestsPage"));
+const ClubSettingsPage = lazy(() => import("./pages/admin/ClubSettingsPage"));
 const PaidCustomersPage = lazy(() => import("./pages/admin/PaidCustomersPage"));
 const NewsletterPage = lazy(() => import("./pages/admin/NewsletterPage"));
 const FaqPage = lazy(() => import("./pages/admin/FaqPage"));
@@ -139,6 +140,8 @@ function App() {
                 <Route path="feedback" element={<Suspense fallback={<AdminPageFallback />}><FeedbackPage /></Suspense>} />
                 <Route path="cant-find" element={<Suspense fallback={<AdminPageFallback />}><CantFindRequestsPage /></Suspense>} />
                 <Route path="club-requests" element={<Suspense fallback={<AdminPageFallback />}><ClubAdvanceRequestsPage /></Suspense>} />
+                <Route path="club-content" element={<Suspense fallback={<AdminPageFallback />}><ClubSettingsPage /></Suspense>} />
+                <Route path="club-settings" element={<Suspense fallback={<AdminPageFallback />}><ClubSettingsPage /></Suspense>} />
                 <Route path="contact" element={<Suspense fallback={<AdminPageFallback />}><ContactMessagesPage /></Suspense>} />
                 <Route path="faq" element={<Suspense fallback={<AdminPageFallback />}><FaqPage /></Suspense>} />
                 <Route path="terms" element={<Suspense fallback={<AdminPageFallback />}><TermsAdminPage /></Suspense>} />

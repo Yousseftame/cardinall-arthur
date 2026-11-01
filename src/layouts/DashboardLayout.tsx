@@ -8,7 +8,7 @@ import {
   CreditCard, MessageSquare, HelpCircle, Phone, 
   Home, Clock, Eye, Users, Heart, FileText,
   Search, ShieldCheck, ChevronsLeft, Menu, PanelLeft, Globe, UserCheck, Mail,
-  LayoutGrid, Flower2, Crown,
+  LayoutGrid, Flower2, Crown, Sparkles,
 } from 'lucide-react';
 
 const SIDEBAR_EASE = "duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
@@ -32,6 +32,7 @@ const navEntries: NavEntry[] = [
   { type: 'link', href: '/admin/products', icon: ShoppingBag, label: 'Products' },
   { type: 'link', href: '/admin/orders', icon: CreditCard, label: 'Orders' },
   { type: 'link', href: '/admin/club-requests', icon: Crown, label: 'Club Requests' },
+  { type: 'link', href: '/admin/club-content', icon: Sparkles, label: 'Club Content CMS' },
   { type: 'link', href: '/admin/checkout', icon: ShieldCheck, label: 'Checkout Settings' },
   { type: 'divider' },
   { type: 'heading', label: 'Customer Service' },
