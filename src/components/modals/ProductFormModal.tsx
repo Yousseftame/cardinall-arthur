@@ -727,14 +727,17 @@ export default function ProductFormModal({
                     disabled={isLoading || (!selected && values.imageKeys.length >= MAX_PRODUCT_GALLERY_IMAGES)}
                     onClick={() => toggleGalleryImage(img.key)}
                     className={cn(
-                      'relative aspect-square rounded-2xl overflow-hidden border-2 transition-all cursor-pointer disabled:opacity-40',
+                      'relative aspect-square rounded-2xl overflow-hidden border-2 bg-[#f8f7f3] p-2.5 flex items-center justify-center transition-all cursor-pointer disabled:opacity-40',
                       selected
                         ? 'border-[#2C0E11] ring-2 ring-[#2C0E11]/20'
-                        : 'border-transparent hover:border-gray-200'
+                        : 'border-gray-100 hover:border-gray-300'
                     )}
                     title={selected ? `Remove ${img.label}` : `Add ${img.label}`}
                   >
-                    <img src={img.src} alt={img.label} className="w-full h-full object-cover" />
+                    <img src={img.src} alt={img.label} className="w-full h-full object-contain" />
+                    <span className="absolute inset-x-1 bottom-1 truncate rounded-lg bg-white/85 backdrop-blur-xs px-1.5 py-0.5 text-[10px] font-semibold text-[#2C0E11] text-center">
+                      {img.label}
+                    </span>
                     {selected && (
                       <span className="absolute top-1.5 left-1.5 w-5 h-5 rounded-full bg-[#2C0E11] text-white text-[10px] font-bold flex items-center justify-center">
                         {order + 1}
@@ -759,7 +762,7 @@ export default function ProductFormModal({
                       <img
                         src={resolveProductImage(key)}
                         alt=""
-                        className="w-11 h-11 rounded-xl object-cover shrink-0"
+                        className="w-11 h-11 rounded-xl object-contain p-1 bg-[#f8f7f3] border border-gray-200/60 shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-semibold text-gray-800 truncate">

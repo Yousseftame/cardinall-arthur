@@ -285,7 +285,7 @@ export default function ProductsPage() {
             <img
               src={getProductImageSrc(row)}
               alt={row.name}
-              className="w-11 h-11 rounded-xl object-cover bg-gray-100"
+              className="w-11 h-11 rounded-xl object-contain p-1 bg-[#f8f7f3] border border-gray-200/60"
             />
             {row.imageKeys.length > 1 && (
               <span className="absolute -bottom-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#2C0E11] text-white text-[9px] font-bold flex items-center justify-center">
@@ -625,7 +625,7 @@ export default function ProductsPage() {
                 <img
                   src={viewGallerySrcs[viewGalleryIndex] || getProductImageSrc(activeViewProduct)}
                   alt={activeViewProduct.name}
-                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover bg-gray-100 shrink-0 border border-gray-100"
+                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-contain p-2 bg-[#f8f7f3] shrink-0 border border-gray-200/60"
                 />
                 <div className="min-w-0 flex-1 space-y-2">
                   <div className="flex items-start justify-between gap-2">
@@ -658,7 +658,7 @@ export default function ProductsPage() {
                               : 'border-gray-200 opacity-80 hover:opacity-100'
                           )}
                         >
-                          <img src={src} alt="" className="w-full h-full object-cover" />
+                          <img src={src} alt="" className="w-full h-full object-contain p-1 bg-[#f8f7f3]" />
                         </button>
                       ))}
                     </div>

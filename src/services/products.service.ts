@@ -14,6 +14,7 @@ import {
   DEFAULT_PRODUCT_IMAGE_KEY,
   isValidProductImageKey,
   MAX_PRODUCT_GALLERY_IMAGES,
+  normalizeProductImageKey,
   resolveProductGallery,
   resolveProductImage,
 } from '../data/productImages';
@@ -128,9 +129,15 @@ function normalizeStock(stock: unknown): number {
 }
 
 function normalizeImageKeys(raw: any): string[] {
-  const fromArray = Array.isArray(raw?.imageKeys)
-    ? raw.imageKeys.map((k: unknown) => String(k || '').trim()).filter(isValidProductImageKey)
-    : [];
+  const fromArray: string[] = [];
+  if (Array.isArray(raw?.imageKeys)) {
+    for (const k of raw.imageKeys) {
+      const normalized = normalizeProductImageKey(String(k || ''));
+      if (isValidProductImageKey(normalized) && !fromArray.includes(normalized)) {
+        fromArray.push(normalized);
+      }
+    }
+  }
 
   if (fromArray.length > 0) {
     return fromArray.slice(0, MAX_PRODUCT_GALLERY_IMAGES);
@@ -138,8 +145,8 @@ function normalizeImageKeys(raw: any): string[] {
 
   // Migrate legacy thumbnail + hover fields into a gallery
   const legacy: string[] = [];
-  const main = String(raw?.imageKey || '').trim();
-  const hover = String(raw?.hoverImageKey || '').trim();
+  const main = normalizeProductImageKey(String(raw?.imageKey || ''));
+  const hover = normalizeProductImageKey(String(raw?.hoverImageKey || ''));
   if (isValidProductImageKey(main)) legacy.push(main);
   if (isValidProductImageKey(hover) && hover !== main) legacy.push(hover);
 
